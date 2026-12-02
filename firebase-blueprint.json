@@ -1,0 +1,230 @@
+{
+  "entities": {
+    "SiteProfile": {
+      "title": "SiteProfile",
+      "description": "Global portfolio owner profile, hero headline, availability, about bio, education, and social links.",
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "roles": { "type": "array", "description": "Up to 10 professional role labels." },
+        "tagline": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "heroSubline": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "heroLines": { "type": "array", "description": "Up to 6 hero display headline lines." },
+        "location": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "availability": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "github": { "type": "string", "maxLength": 300 },
+        "linkedin": { "type": "string", "maxLength": 300 },
+        "portraitImage": { "type": "string", "maxLength": 500 },
+        "educationDegree": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "educationInstitution": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "educationStatus": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "aboutBio": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "aboutSecondary": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "aboutEthos": { "type": "array", "description": "Up to 8 engineering ethos items." },
+        "initialized": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brand",
+        "fullName",
+        "roles",
+        "tagline",
+        "heroSubline",
+        "heroLines",
+        "location",
+        "availability",
+        "email",
+        "github",
+        "linkedin",
+        "portraitImage",
+        "educationDegree",
+        "educationInstitution",
+        "educationStatus",
+        "aboutBio",
+        "aboutSecondary",
+        "aboutEthos",
+        "initialized",
+        "updatedAt"
+      ]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Case study project showcased in the interactive horizontal showreel and detail view.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "index": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "shortTitle": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "year": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "stack": { "type": "array", "description": "Up to 20 technology stack items." },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "imageAlt": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "introduction": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "problemStatement": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "solution": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "keyFeatures": { "type": "array", "description": "Up to 15 bullet features." },
+        "developmentProcess": { "type": "array", "description": "Up to 10 phase detail objects." },
+        "challengesAndLearnings": { "type": "array", "description": "Up to 15 learning bullets." },
+        "architectureHighlight": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "githubUrl": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "liveUrl": { "type": "string", "maxLength": 400 },
+        "liveDemoNote": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "metrics": { "type": "array", "description": "Up to 6 metric objects." },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "index",
+        "slug",
+        "title",
+        "shortTitle",
+        "category",
+        "year",
+        "role",
+        "stack",
+        "summary",
+        "image",
+        "imageAlt",
+        "introduction",
+        "problemStatement",
+        "solution",
+        "keyFeatures",
+        "developmentProcess",
+        "challengesAndLearnings",
+        "architectureHighlight",
+        "githubUrl",
+        "liveDemoNote",
+        "metrics",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SkillGroup": {
+      "title": "SkillGroup",
+      "description": "Categorized technical expertise row.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "items": { "type": "array", "description": "Up to 25 skill names." },
+        "description": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "index",
+        "category",
+        "items",
+        "description",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TimelineEntry": {
+      "title": "TimelineEntry",
+      "description": "Experience, internship, freelance, certification, or leadership milestone.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "period": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "type": {
+          "type": "string",
+          "enum": ["Internship", "Freelance", "Certification", "Leadership"]
+        },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "organization": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "details": { "type": "array", "description": "Up to 15 bullet highlights." },
+        "credentialLabel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "index",
+        "period",
+        "type",
+        "title",
+        "organization",
+        "summary",
+        "details",
+        "credentialLabel",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Publicly submitted contact inquiry stored privately for admin review.",
+      "type": "object",
+      "properties": {
+        "refCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "refCode",
+        "name",
+        "email",
+        "subject",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteProfile" },
+      "description": "Public portfolio site profile and configuration document (main)."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Portfolio case study projects managed by Admin and displayed publicly."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillGroup" },
+      "description": "Technical expertise rows managed by Admin and displayed publicly."
+    },
+    "/timeline/{entryId}": {
+      "schema": { "$ref": "#/entities/TimelineEntry" },
+      "description": "Experience and milestone entries managed by Admin and displayed publicly."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Contact form messages created by visitors and read/managed exclusively by Admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry documents."
+    }
+  }
+}
